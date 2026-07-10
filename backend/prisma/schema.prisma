@@ -18,14 +18,15 @@ model User {
 }
 
 model Favorite {
-  id         Int      @id @default(autoincrement())
+  id          Int      @id @default(autoincrement())
 
-  articleUrl String
-  title      String
-  image      String?
+  articleUrl  String
+  title       String
+  image       String?
+  publishedAt DateTime?
 
-  createdAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
 
-  userId     Int
-  user       User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
