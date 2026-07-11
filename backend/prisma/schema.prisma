@@ -8,25 +8,21 @@ datasource db {
 }
 
 model User {
-  id         Int        @id @default(autoincrement())
-  email      String     @unique
-  password   String
-  createdAt  DateTime   @default(now())
-  updatedAt  DateTime   @updatedAt
-
-  favorites  Favorite[]
+  id        Int        @id @default(autoincrement())
+  email     String     @unique
+  password  String
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  favorites Favorite[]
 }
 
 model Favorite {
-  id          Int      @id @default(autoincrement())
-
+  id          Int       @id @default(autoincrement())
   articleUrl  String
   title       String
   image       String?
+  createdAt   DateTime  @default(now())
+  userId      Int
   publishedAt DateTime?
-
-  createdAt   DateTime @default(now())
-
-  userId Int
-  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
